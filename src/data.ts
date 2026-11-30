@@ -41,12 +41,14 @@ export const roster: Member[] = [
   { name: "Lil Sniper", handle: "346.snpz" },
   { name: "Jo", aka: "SNPZ", handle: "jo.snpz" },
   { name: "Overlord", aka: "SNPZ", handle: "overlord_snpz" },
+  { name: "Boy Sniper" },
   { name: "Statix" },
 ];
 
 export const battles = [
   { event: "Buck Ground Vol.100", where: "North Buck — Japan", note: "vs Sanraiz" },
   { event: "EBS France Qualifiers", where: "Studio Snipes — St Denis", note: "Top 16" },
+  { event: "EBS 2026", where: "Preselections", note: "Babygirl Sniper — Top 8 Juniors" },
   { event: "France vs Netherlands", where: "FR / NL", note: "Opening session" },
   { event: "Freedom City 9", where: "—", note: "Judge demo" },
   { event: "Dynasty Session", where: "Lyon", note: "Rounds" },
@@ -80,4 +82,102 @@ export const drop = {
   handle: "sniperzclothing1",
   title: "DROP 001",
   line: "What started as a vision is finally here.",
+};
+
+// 인스타 릴스 링크. 썸네일은 저작권 때문에 안 가져오고 타이포로만 표현.
+export const clips = [
+  {
+    code: "Db3IMjasMv4",
+    who: "YG Sniper",
+    aka: "Jr Rudeboy",
+    event: "France vs Netherlands",
+    via: "instant.krump",
+  },
+  {
+    code: "Db26eqrszXZ",
+    who: "Samo",
+    aka: "Twin Sniper",
+    event: "France vs Netherlands",
+    via: "instant.krump",
+  },
+  {
+    code: "Dc_WfCjgUDD",
+    who: "Jo",
+    aka: "vs Sanraiz",
+    event: "Buck Ground Vol.100",
+    via: "jo.snpz",
+  },
+  {
+    code: "DaGX8hbgn5_",
+    who: "Soulja Sniper",
+    event: "Dynasty Session — Lyon",
+    via: "69buckcity",
+  },
+  {
+    code: "DdgknTQIj1I",
+    who: "Babygirl Sniper",
+    aka: "Top 8 Juniors",
+    event: "EBS 2026",
+    via: "ebskrump",
+  },
+  {
+    code: "DctydrwOGCd",
+    who: "Space",
+    aka: "Twin Street Ish",
+    event: "EBS FR Qualifiers",
+    via: "fcdkrump",
+  },
+];
+export const reel = (code: string) => `https://www.instagram.com/reel/${code}/`;
+
+// 유튜브 풀 배틀. 첫 번째가 메인 플레이어에 먼저 걸림.
+export const films = [
+  {
+    id: "t7gE-w1DyAU",
+    title: "Sniper & Slam vs Rucboi & Silent",
+    event: "Juste Debout 2026 — Krump Final",
+    channel: "Juste Debout Officiel",
+  },
+  {
+    id: "yoDvdCbPSkA",
+    title: "Griot vs Sniper",
+    event: "EBS 2026 — Kingz Semi Final",
+    channel: "EBS",
+  },
+  {
+    id: "HqsrGvwlS-I",
+    title: "Flipside vs YG Sniper",
+    event: "EBS 2026 — Kingz Top 16",
+    channel: "EBS",
+  },
+  {
+    id: "8kd01WTpj3U",
+    title: "Samo aka Twin Sniper vs Sniper",
+    event: "Survival of the Fittest 2k26 — Men's Top 8",
+    channel: "Brothersofkrump",
+  },
+  {
+    id: "eZ79Hz4btOs",
+    title: "Prince Sniper vs Soulja Zepek",
+    event: "Dynasty Session Street Battles 8",
+    channel: "Brothersofkrump",
+  },
+  {
+    id: "jtcAVXdfHDo",
+    title: "Sniper vs Jr Whiphead",
+    event: "Sorvigolova Fest — Krump Boys 1/2",
+    channel: "Whiphead Family",
+  },
+];
+
+// 다가오는 일정. 날짜 지난 건 자동으로 안 보임. 비어 있으면 "곧 공개" 상태로 보임.
+// 예) { date: "2027-01-24", title: "EBS France Qualifiers", city: "Paris", role: "Battle", link: "https://..." }
+export type Gig = { date: string; title: string; city: string; role?: string; link?: string };
+export const calendar: Gig[] = [];
+
+// 섭외 문의. email 넣으면 메일 버튼도 같이 보임.
+export const booking = {
+  dm: "https://ig.me/m/sniperfam.worldwide",
+  email: "",
+  offers: ["Judging", "Judge demos", "Showcases", "Sessions & battles"],
 };

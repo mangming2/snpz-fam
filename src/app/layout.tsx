@@ -16,6 +16,7 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://snpz-fam.vercel.app"),
   title: "SNIPER FAM — Worldwide since 2014",
   description: "Sniper fam · Street Ish fam · Chroma fam. Krump, worldwide since 2014. Welcome to our universe.",
   openGraph: {
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     description: "Krump. Worldwide since 2014. Welcome to our universe.",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#0c0c0a" };

@@ -1,6 +1,22 @@
 import Scope from "@/components/Scope";
 import Reveal from "@/components/Reveal";
-import { IG, ig, battles, branches, cities, drop, photos, roster } from "@/data";
+import Films from "@/components/Films";
+import Calendar from "@/components/Calendar";
+import {
+  IG,
+  ig,
+  battles,
+  booking,
+  branches,
+  calendar,
+  cities,
+  clips,
+  drop,
+  films,
+  photos,
+  reel,
+  roster,
+} from "@/data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -25,10 +41,12 @@ export default function Home() {
           SNPZ<sup>®</sup>
         </a>
         <nav>
-          <a href="#fam">Fam</a>
           <a href="#roster">Roster</a>
-          <a href="#log">Log</a>
+          <a href="#clips">Clips</a>
+          <a href="#films">Films</a>
+          <a href="#dates">Dates</a>
           <a href="#drop">Drop</a>
+          <a href="#book">Book</a>
         </nav>
         <a href={IG} target="_blank" rel="noreferrer" className="bar__ig">
           IG ↗
@@ -175,9 +193,68 @@ export default function Home() {
           </section>
         )}
 
+        {/* ───────── CLIPS ───────── */}
+        <section id="clips" className="clips">
+          <Tag n="03" label="Clips — tap to watch" />
+          <div className="clips__head" data-reveal>
+            <h2>
+              Rounds
+              <br />
+              <i>on record.</i>
+            </h2>
+            <p>
+              {pad(clips.length)} reels picked from the feed.
+              <br />
+              Full battles on YouTube.
+            </p>
+          </div>
+          <ol className="clips__rail">
+            {clips.map((c, i) => (
+              <li key={c.code} data-reveal style={{ "--d": i % 3 } as React.CSSProperties}>
+                <a href={reel(c.code)} target="_blank" rel="noreferrer" className="clip">
+                  <span className="clip__ghost" aria-hidden>
+                    {pad(i + 1)}
+                  </span>
+                  <span className="clip__top">
+                    <span>CLIP {pad(i + 1)}</span>
+                    <span>/{pad(clips.length)}</span>
+                  </span>
+                  <span className="clip__play" aria-hidden>
+                    <svg viewBox="0 0 60 60">
+                      <circle cx="30" cy="30" r="28" />
+                      <path d="M24 19 L42 30 L24 41 Z" />
+                    </svg>
+                  </span>
+                  <span className="clip__body">
+                    <strong>{c.who}</strong>
+                    {c.aka ? <em>{c.aka}</em> : null}
+                  </span>
+                  <span className="clip__foot">
+                    <span>{c.event}</span>
+                    <span>via @{c.via} ↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ───────── FILMS ───────── */}
+        <section id="films" className="films-sec">
+          <Tag n="04" label="Full battles" />
+          <h2 className="sec-title" data-reveal>
+            Watch it
+            <br />
+            <i>all the way through.</i>
+          </h2>
+          <div data-reveal>
+            <Films films={films} />
+          </div>
+        </section>
+
         {/* ───────── BATTLE LOG ───────── */}
         <section id="log" className="log">
-          <Tag n="03" label="Battle log" />
+          <Tag n="05" label="Battle log" />
           <h2 className="log__title" data-reveal>
             Music stops.
             <br />
@@ -205,13 +282,26 @@ export default function Home() {
           </table>
         </section>
 
+        {/* ───────── CALENDAR ───────── */}
+        <section id="dates" className="cal">
+          <Tag n="06" label="Next up" />
+          <h2 className="sec-title" data-reveal>
+            Where to
+            <br />
+            <i>find us next.</i>
+          </h2>
+          <div data-reveal>
+            <Calendar gigs={calendar} ig={IG} />
+          </div>
+        </section>
+
         {/* ───────── DROP ───────── */}
         <section id="drop" className="drop">
           <div className="drop__sticker" data-reveal>
             <span>SNIPERZ</span>
             <span>CLOTHING</span>
           </div>
-          <Tag n="04" label="Merch" />
+          <Tag n="07" label="Merch" />
           <h2 className="drop__title" data-reveal>
             {drop.title}
           </h2>
@@ -226,8 +316,27 @@ export default function Home() {
       </main>
 
       {/* ───────── FOOTER ───────── */}
-      <footer className="foot">
-        <Tag n="05" label="Pull up" />
+      <footer id="book" className="foot">
+        <Tag n="08" label="Book the fam" />
+        <div className="book" data-reveal>
+          <ul className="book__offers">
+            {booking.offers.map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
+          <div className="book__acts">
+            <a href={booking.dm} target="_blank" rel="noreferrer" className="book__btn">
+              <span>Send a DM</span>
+              <span>↗</span>
+            </a>
+            {booking.email ? (
+              <a href={`mailto:${booking.email}`} className="book__btn book__btn--ghost">
+                <span>{booking.email}</span>
+                <span>✉</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
         <a href={IG} target="_blank" rel="noreferrer" className="foot__big">
           @sniperfam
           <br />
