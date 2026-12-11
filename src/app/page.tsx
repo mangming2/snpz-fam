@@ -1,14 +1,11 @@
 import Scope from "@/components/Scope";
 import Reveal from "@/components/Reveal";
 import Films from "@/components/Films";
-import Calendar from "@/components/Calendar";
 import {
   IG,
   ig,
-  battles,
   booking,
   branches,
-  calendar,
   cities,
   clips,
   drop,
@@ -44,7 +41,6 @@ export default function Home() {
           <a href="#roster">Roster</a>
           <a href="#clips">Clips</a>
           <a href="#films">Films</a>
-          <a href="#dates">Dates</a>
           <a href="#drop">Drop</a>
           <a href="#book">Book</a>
         </nav>
@@ -212,6 +208,8 @@ export default function Home() {
             {clips.map((c, i) => (
               <li key={c.code} data-reveal style={{ "--d": i % 3 } as React.CSSProperties}>
                 <a href={reel(c.code)} target="_blank" rel="noreferrer" className="clip">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="clip__thumb" src={`/clips/${c.code}.jpg`} alt="" loading="lazy" />
                   <span className="clip__ghost" aria-hidden>
                     {pad(i + 1)}
                   </span>
@@ -252,56 +250,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────── BATTLE LOG ───────── */}
-        <section id="log" className="log">
-          <Tag n="05" label="Battle log" />
-          <h2 className="log__title" data-reveal>
-            Music stops.
-            <br />
-            <i>The round doesn&rsquo;t.</i>
-          </h2>
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Event</th>
-                <th>Where</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody>
-              {battles.map((b, i) => (
-                <tr key={b.event} data-reveal>
-                  <td>{pad(i + 1)}</td>
-                  <td>{b.event}</td>
-                  <td>{b.where}</td>
-                  <td>{b.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        {/* ───────── CALENDAR ───────── */}
-        <section id="dates" className="cal">
-          <Tag n="06" label="Next up" />
-          <h2 className="sec-title" data-reveal>
-            Where to
-            <br />
-            <i>find us next.</i>
-          </h2>
-          <div data-reveal>
-            <Calendar gigs={calendar} ig={IG} />
-          </div>
-        </section>
-
         {/* ───────── DROP ───────── */}
         <section id="drop" className="drop">
           <div className="drop__sticker" data-reveal>
             <span>SNIPERZ</span>
             <span>CLOTHING</span>
           </div>
-          <Tag n="07" label="Merch" />
+          <Tag n="05" label="Merch" />
           <h2 className="drop__title" data-reveal>
             {drop.title}
           </h2>
@@ -317,7 +272,7 @@ export default function Home() {
 
       {/* ───────── FOOTER ───────── */}
       <footer id="book" className="foot">
-        <Tag n="08" label="Book the fam" />
+        <Tag n="06" label="Book the fam" />
         <div className="book" data-reveal>
           <ul className="book__offers">
             {booking.offers.map((o) => (

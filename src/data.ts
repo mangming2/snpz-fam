@@ -45,22 +45,6 @@ export const roster: Member[] = [
   { name: "Statix" },
 ];
 
-export const battles = [
-  { event: "Buck Ground Vol.100", where: "North Buck — Japan", note: "vs Sanraiz" },
-  { event: "EBS France Qualifiers", where: "Studio Snipes — St Denis", note: "Top 16" },
-  { event: "EBS 2026", where: "Preselections", note: "Babygirl Sniper — Top 8 Juniors" },
-  { event: "France vs Netherlands", where: "FR / NL", note: "Opening session" },
-  { event: "Freedom City 9", where: "—", note: "Judge demo" },
-  { event: "Dynasty Session", where: "Lyon", note: "Rounds" },
-  { event: "Around The Buck", where: "Spain", note: "Rounds" },
-  { event: "Buck2Street 3", where: "—", note: "Shin vs Statix" },
-  { event: "No Cap Battle", where: "—", note: "Prince Sniper" },
-  { event: "Parkli Klash 2k26", where: "—", note: "Judge demo" },
-  { event: "Sorvigolova Camp", where: "Moscow", note: "Battle" },
-  { event: "Krump of Taiwan session", where: "Taipei", note: "Session" },
-  { event: "Ten Years of Marshon", where: "Showcase", note: "J.Dot Sniper" },
-];
-
 export const cities = [
   "Paris",
   "St Denis",
@@ -84,7 +68,8 @@ export const drop = {
   line: "What started as a vision is finally here.",
 };
 
-// 인스타 릴스 링크. 썸네일은 저작권 때문에 안 가져오고 타이포로만 표현.
+// 인스타 릴스 링크. 썸네일은 public/clips/<code>.jpg (릴스 og:image를 받아 둔 것 — 인스타 CDN 주소는 만료돼서 직접 걸면 안 됨).
+// 클립 추가하면 `npm run thumbs` 로 썸네일 받기.
 export const clips = [
   {
     code: "Db3IMjasMv4",
@@ -169,11 +154,6 @@ export const films = [
     channel: "Whiphead Family",
   },
 ];
-
-// 다가오는 일정. 날짜 지난 건 자동으로 안 보임. 비어 있으면 "곧 공개" 상태로 보임.
-// 예) { date: "2027-01-24", title: "EBS France Qualifiers", city: "Paris", role: "Battle", link: "https://..." }
-export type Gig = { date: string; title: string; city: string; role?: string; link?: string };
-export const calendar: Gig[] = [];
 
 // 섭외 문의. email 넣으면 메일 버튼도 같이 보임.
 export const booking = {

@@ -18,6 +18,9 @@
 }
 
 html {
+  /* 기울인 띠(.tape)·grain 같은 삐져나온 요소 때문에 모바일에서 좌우로 흔들리지 않게.
+     hidden 말고 clip — hidden은 body를 스크롤 컨테이너로 만들어 버림 */
+  overflow-x: clip;
   scroll-behavior: smooth;
   background: var(--ink);
   -webkit-text-size-adjust: 100%;
@@ -33,7 +36,7 @@ body {
   font-family: var(--f-mono), ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -339,6 +342,7 @@ section,
 }
 
 /* ───────── tape ───────── */
+main { overflow-x: clip; }
 .tape {
   background: var(--red);
   color: var(--ink);
@@ -530,7 +534,7 @@ section,
 .clip {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   aspect-ratio: 4 / 5;
   padding: 18px;
   overflow: hidden;
@@ -550,6 +554,31 @@ section,
   clip-path: circle(0% at 50% 45%);
   transition: clip-path 0.6s var(--ease);
 }
+/* 릴스 썸네일 — 글자 읽히게 위아래로 어둡게 깔고, 호버 땐 빨간 원이 덮음 */
+.clip__thumb {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.05);
+  transition: transform 0.6s var(--ease), filter 0.4s;
+}
+.clip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 10, 0.72) 0%,
+    rgba(12, 12, 10, 0.12) 26%,
+    rgba(12, 12, 10, 0.2) 52%,
+    rgba(12, 12, 10, 0.92) 100%
+  );
+}
+.clip:hover .clip__thumb { transform: scale(1.06); filter: none; }
 .clip:hover { color: var(--ink); border-color: var(--red); }
 .clip:hover::after { clip-path: circle(150% at 50% 45%); }
 .clip__ghost {
@@ -575,17 +604,25 @@ section,
 }
 .clip__top span:first-child { color: var(--red); transition: color 0.3s; }
 .clip:hover .clip__top span:first-child { color: var(--ink); }
-.clip__play { align-self: center; justify-self: center; }
+/* 썸네일 정중앙에 박힌 인스타 재생 아이콘을 덮도록 카드 정중앙에 고정 */
+.clip__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 32%;
+  line-height: 0;
+}
 .clip__play svg {
-  width: clamp(48px, 5vw, 68px);
-  fill: none;
+  width: 100%;
+  fill: rgba(12, 12, 10, 0.7);
   stroke: currentColor;
   stroke-width: 1.4;
   transition: transform 0.45s var(--ease);
 }
 .clip__play path { fill: currentColor; stroke: none; }
-.clip:hover .clip__play svg { transform: scale(1.25); }
-.clip__body { margin-bottom: 16px; }
+.clip:hover .clip__play svg { transform: scale(1.25); fill: transparent; }
+.clip__body { align-self: end; margin-bottom: 16px; }
 .clip__body strong {
   display: block;
   font-family: var(--f-display);
@@ -615,9 +652,8 @@ section,
   .clips__head p { text-align: left; }
 }
 
-/* ───────── battle log ───────── */
-.sec-title,
-.log__title {
+/* ───────── section title ───────── */
+.sec-title {
   font-family: var(--f-display);
   font-weight: 900;
   font-size: clamp(52px, 9vw, 140px);
@@ -625,55 +661,13 @@ section,
   text-transform: uppercase;
   margin-bottom: clamp(40px, 6vw, 80px);
 }
-.sec-title i,
-.log__title i {
+.sec-title i {
   font-family: var(--f-serif);
   font-weight: 400;
   text-transform: none;
   color: var(--red);
   font-size: 0.78em;
 }
-.log table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.log th {
-  text-align: left;
-  font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--bone-dim);
-  padding: 0 12px 10px 0;
-  border-bottom: 1px solid var(--bone);
-}
-.log td {
-  padding: 16px 12px 14px 0;
-  border-bottom: 1px dashed var(--line);
-  vertical-align: baseline;
-}
-.log td:first-child { color: var(--red); width: 48px; }
-.log td:nth-child(2) {
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(20px, 2.4vw, 32px);
-  text-transform: uppercase;
-  line-height: 1;
-}
-.log td:nth-child(3),
-.log td:nth-child(4) { color: var(--bone-dim); }
-.log tbody tr { transition: background 0.2s; }
-.log tbody tr:hover { background: var(--ink-2); }
-.log tbody tr:hover td:nth-child(2) { color: var(--red); }
-@media (max-width: 640px) {
-  .log thead { display: none; }
-  .log tr { display: grid; grid-template-columns: 36px 1fr; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-  .log td { border: 0; padding: 2px 0; }
-  .log td:nth-child(3),
-  .log td:nth-child(4) { grid-column: 2; font-size: 12px; }
-}
-
 /* ───────── drop ───────── */
 .drop {
   background: var(--red);
@@ -900,75 +894,6 @@ section,
 .films__list button[aria-current="true"] > span:last-child { color: var(--red); }
 @media (max-width: 900px) {
   .films { grid-template-columns: 1fr; grid-template-areas: "screen" "now" "list"; }
-}
-
-/* ───────── calendar ───────── */
-.cal__empty {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: clamp(28px, 4vw, 48px);
-  border: 1px dashed var(--bone-dim);
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(235, 229, 214, 0.035) 14px 15px);
-}
-.cal__empty p {
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(30px, 4vw, 56px);
-  line-height: 0.95;
-  text-transform: uppercase;
-}
-.cal__empty i {
-  font-family: var(--f-serif);
-  font-weight: 400;
-  text-transform: none;
-  color: var(--red);
-}
-.cal__empty a,
-.cal__acts a {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 12px 16px;
-  border: 1px solid var(--bone);
-  transition: background 0.2s, color 0.2s;
-}
-.cal__empty a:hover,
-.cal__acts a:hover { background: var(--bone); color: var(--ink); }
-.cal__list li {
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.cal__list time { display: grid; }
-.cal__list time b {
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-size: 64px;
-  line-height: 0.8;
-  color: var(--red);
-}
-.cal__list time span { font-size: 11px; letter-spacing: 0.16em; color: var(--bone-dim); }
-.cal__list strong {
-  display: block;
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(24px, 3vw, 40px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-.cal__list div > span { font-size: 12px; color: var(--bone-dim); }
-.cal__acts { display: flex; gap: 8px; }
-@media (max-width: 640px) {
-  .cal__list li { grid-template-columns: 80px 1fr; }
-  .cal__list time b { font-size: 46px; }
-  .cal__acts { grid-column: 1 / -1; }
 }
 
 /* ───────── booking ───────── */
