@@ -263,10 +263,15 @@ export default function Home() {
           <p className="drop__line" data-reveal>
             {drop.line}
           </p>
-          <a className="drop__cta" href={ig(drop.handle)} target="_blank" rel="noreferrer" data-reveal>
-            <span>See the drop</span>
-            <span>@{drop.handle} ↗</span>
-          </a>
+          <div className="drop__acts" data-reveal>
+            <a className="drop__cta" href={drop.shop} target="_blank" rel="noreferrer">
+              <span>Shop the drop</span>
+              <span>sniperzclothing.com ↗</span>
+            </a>
+            <a className="drop__ig" href={ig(drop.handle)} target="_blank" rel="noreferrer">
+              @{drop.handle} ↗
+            </a>
+          </div>
         </section>
       </main>
 

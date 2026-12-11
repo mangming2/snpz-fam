@@ -63,6 +63,7 @@ export const cities = [
 export const photos: { src: string; caption: string }[] = [];
 
 export const drop = {
+  shop: "https://sniperzclothing.com/",
   handle: "sniperzclothing1",
   title: "DROP 001",
   line: "What started as a vision is finally here.",

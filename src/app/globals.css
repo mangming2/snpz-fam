@@ -690,6 +690,21 @@ main { overflow-x: clip; }
   margin: 28px 0 48px;
   max-width: 20ch;
 }
+.drop__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.drop__ig {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.drop__ig:hover { opacity: 0.6; }
 .drop__cta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -728,6 +743,7 @@ main { overflow-x: clip; }
 .drop__sticker.in { animation: spin 22s linear infinite; }
 @keyframes spin { to { rotate: 374deg; } }
 @media (max-width: 640px) {
+  .drop { padding-bottom: 168px; } /* 스티커가 버튼을 가리지 않게 아래 자리 확보 */
   .drop__sticker { top: auto; bottom: 40px; width: 104px; font-size: 14px; }
 }
 
